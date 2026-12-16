@@ -488,9 +488,41 @@ copyinstr(pagetable_t pagetable, char *dst, uint64 srcva, uint64 max)
 
 
 #ifdef LAB_PGTBL
+// Print each valid PTE before descending into its child table.
+static void
+vmprint_walk(pagetable_t pagetable, int level, uint64 base, int show_index)
+{
+  static const char *const indent[] = {" .. .. ..", " .. ..", " .."};
+
+  for(int i = 0; i < PGSIZE / sizeof(pte_t); i++){
+    pte_t pte = pagetable[i];
+    if((pte & PTE_V) == 0)
+      continue;
+
+    uint64 va = base | ((uint64)i << PXSHIFT(level));
+    uint64 pa = PTE2PA(pte);
+    if(show_index)
+      printf("%s%d: pte %p pa %p\n", indent[level], i, pte, pa);
+    else
+      printf("%s%p: pte %p pa %p\n", indent[level], va, pte, pa);
+
+    if(level > 0 && !PTE_LEAF(pte))
+      vmprint_walk((pagetable_t)pa, level - 1, va, show_index);
+  }
+}
+
 void
-vmprint(pagetable_t pagetable) {
-  // your code here
+vmprint(pagetable_t pagetable)
+{
+  printf("page table %p\n", (uint64)pagetable);
+  vmprint_walk(pagetable, 2, 0, 0);
+}
+
+void
+vmprint_indices(pagetable_t pagetable)
+{
+  printf("page table %p\n", (uint64)pagetable);
+  vmprint_walk(pagetable, 2, 0, 1);
 }
 #endif
 
