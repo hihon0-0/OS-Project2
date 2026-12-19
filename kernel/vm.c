@@ -502,9 +502,9 @@ vmprint_walk(pagetable_t pagetable, int level, uint64 base, int show_index)
     uint64 va = base | ((uint64)i << PXSHIFT(level));
     uint64 pa = PTE2PA(pte);
     if(show_index)
-      printf("%s%d: pte %p pa %p\n", indent[level], i, pte, pa);
+      printf("%s%d: pte %p pa %p\n", indent[level], i, (void*)pte, (void*)pa);
     else
-      printf("%s%p: pte %p pa %p\n", indent[level], va, pte, pa);
+      printf("%s%p: pte %p pa %p\n", indent[level], (void*)va, (void*)pte, (void*)pa);
 
     if(level > 0 && !PTE_LEAF(pte))
       vmprint_walk((pagetable_t)pa, level - 1, va, show_index);
@@ -514,14 +514,15 @@ vmprint_walk(pagetable_t pagetable, int level, uint64 base, int show_index)
 void
 vmprint(pagetable_t pagetable)
 {
-  printf("page table %p\n", (uint64)pagetable);
+  printf("page table %p\n", (void*)pagetable);
   vmprint_walk(pagetable, 2, 0, 0);
 }
 
+// PID 1's boot dump shows PTE indices; kpgtbl uses vmprint for virtual addresses.
 void
 vmprint_indices(pagetable_t pagetable)
 {
-  printf("page table %p\n", (uint64)pagetable);
+  printf("page table %p\n", (void*)pagetable);
   vmprint_walk(pagetable, 2, 0, 1);
 }
 #endif
