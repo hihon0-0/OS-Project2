@@ -130,7 +130,7 @@ exec(char *path, char **argv)
 
 #ifdef LAB_PGTBL
   if(p->pid == 1)
-    vmprint_indices(p->pagetable);
+    vmprint(p->pagetable);
 #endif
 
   return argc; // this ends up in a0, the first argument to main(argc, argv)

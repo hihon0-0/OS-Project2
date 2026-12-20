@@ -185,7 +185,7 @@ int             copyinstr(pagetable_t, char *, uint64, uint64);
 void            vmprint(pagetable_t);
 #endif
 #ifdef LAB_PGTBL
-void            vmprint_indices(pagetable_t);
+void            vmprint_va(pagetable_t);
 pte_t*          pgpte(pagetable_t, uint64);
 #endif
 

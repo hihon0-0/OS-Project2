@@ -515,15 +515,15 @@ void
 vmprint(pagetable_t pagetable)
 {
   printf("page table %p\n", (void*)pagetable);
-  vmprint_walk(pagetable, 2, 0, 0);
+  vmprint_walk(pagetable, 2, 0, 1);
 }
 
-// PID 1's boot dump shows PTE indices; kpgtbl uses vmprint for virtual addresses.
+// kpgtbl prints virtual addresses instead of the indices shown at boot.
 void
-vmprint_indices(pagetable_t pagetable)
+vmprint_va(pagetable_t pagetable)
 {
   printf("page table %p\n", (void*)pagetable);
-  vmprint_walk(pagetable, 2, 0, 1);
+  vmprint_walk(pagetable, 2, 0, 0);
 }
 #endif
 
